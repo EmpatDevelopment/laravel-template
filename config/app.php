@@ -123,4 +123,21 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Force HTTPS in URL Generation
+    |--------------------------------------------------------------------------
+    |
+    | This configuration option is used to force HTTPS in all URL generations
+    | within the application, especially when running Laravel Octane behind
+    | a load balancer or proxy that terminates SSL. Without this, static
+    | asset URLs (e.g. CSS, JS) may be incorrectly generated as HTTP,
+    | causing mixed content warnings in the browser.
+    |
+    | Set APP_FORCE_HTTPS=true in your .env to enable this behavior.
+    |
+    */
+
+    'force_https' => env('APP_FORCE_HTTPS', false),
+
 ];
