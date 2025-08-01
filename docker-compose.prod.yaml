@@ -1,0 +1,14 @@
+services:
+  api:
+    build: 
+      context: .
+      dockerfile: docker/php/prod.Dockerfile
+    ports:
+      - '${APP_PORT:-80}:8080'
+    env_file: .env
+    networks:
+      - laravel-api-template
+
+networks:
+  laravel-api-template:
+    driver: bridge
