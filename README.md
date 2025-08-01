@@ -1,61 +1,124 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Octane API Starter Template
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+This repository provides a minimal and production-ready starter template for building fast Laravel APIs using **Laravel Octane** and **RoadRunner**, preconfigured with Docker and Docker Compose. It supports both **MySQL** and **PostgreSQL** databases.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ⚙️ Prerequisites
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Make sure the following are installed on your machine:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+* [Docker](https://www.docker.com/)
+* [Docker Compose](https://docs.docker.com/compose/)
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 📁 Project Structure
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```
+.
+├── app/                    # Laravel application
+├── bootstrap/
+├── config/
+├── docker/                 # Docker-related configs (php.ini, .bashrc, entrypoints)
+│   └── php/
+├── public/
+├── routes/
+├── storage/
+├── tests/
+└── docker-compose.yaml
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 🚀 Getting Started
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 1. Clone the repo
 
-### Premium Partners
+```bash
+git clone https://bitbucket.org/empat_tech/laravel-api-template-next.git
+cd laravel-api-template-next
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 2. Prepare environment
 
-## Contributing
+```bash
+cp .env.example .env
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Optionally create `auth.json` if you're using Laravel Nova:
 
-## Code of Conduct
+```json
+{
+  "http-basic": {
+    "nova.laravel.com": {
+      "username": "your-email",
+      "password": "your-token"
+    }
+  }
+}
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 3. Start development environment
 
-## Security Vulnerabilities
+Build and launch the API container:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+docker-compose up -d --build
+```
 
-## License
+### 4. Migrate database
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan migrate
+```
+
+---
+
+## 🧰 Services Overview
+
+| Service    | Description                        | Port                               |
+| ---------- | ---------------------------------- | ---------------------------------- |
+| `api`      | Laravel Octane API with RoadRunner | `http://localhost:${APP_PORT:-80}` |
+| `mysql`    | MySQL 8 (default)                  | `${FORWARD_DB_PORT:-3306}`         |
+| `postgres` | PostgreSQL 14 (optional)           | `${FORWARD_DB_PORT:-5432}`         |
+| `redis`    | Redis server for queues/cache      | `${FORWARD_REDIS_PORT:-6379}`      |
+
+> ✅ You can switch between MySQL and PostgreSQL by commenting/uncommenting the relevant service in `docker-compose.yml`.
+
+---
+
+## 🧪 Useful Commands
+
+| Action              | Command                        |
+| ------------------- | ------------------------------ |
+| Start all services  | `docker-compose up -d`         |
+| Stop all services   | `docker-compose down`          |
+| Rebuild API service | `docker-compose build api`     |
+| Enter API container | `docker-compose exec api bash` |
+| View logs           | `docker-compose logs -f api`   |
+
+---
+
+## 🧼 Notes
+
+* The container uses a custom non-root user `www` with UID `1000`.
+* `.bashrc` and `php.ini` are mounted from `docker/php/` for full customization.
+* Laravel Octane is configured to run via RoadRunner on port `8080` internally.
+
+---
+
+## 🎁 Production
+
+This template is optimized for both local and production use. You can base your production Dockerfile on the same structure by switching to a build stage that installs `--no-dev` dependencies and disables volumes.
+
+---
+
+## 🆘 Support
+
+If you encounter issues:
+
+1. Run `docker-compose logs -f`
+2. Rebuild: `docker-compose up -d --build`
+3. Restart containers
+4. Check your `.env` configuration
