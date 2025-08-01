@@ -64,12 +64,13 @@ Optionally create `auth.json` if you're using Laravel Nova:
 Build and launch the API container:
 
 ```bash
-docker-compose up -d --build
+docker-compose up -d
 ```
 
 ### 4. Migrate database
 
 ```bash
+docker-compose exec api bash
 php artisan migrate
 ```
 
