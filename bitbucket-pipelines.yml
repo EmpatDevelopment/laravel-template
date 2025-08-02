@@ -20,10 +20,10 @@ pipelines:
             - docker
           script:
             - docker build \
-              -f docker/php/prod.Dockerfile \
-              --build-arg BUILD_NUMBER=$BITBUCKET_BUILD_NUMBER \
-              -t laravel-api-next:$BITBUCKET_BUILD_NUMBER \
-              -t laravel-api-next:latest .
+                -f docker/app/prod.Dockerfile \
+                --build-arg BUILD_NUMBER="$BITBUCKET_BUILD_NUMBER" \
+                -t "laravel-api-next:$BITBUCKET_BUILD_NUMBER" \
+                -t "laravel-api-next:latest" .
             - pipe: atlassian/aws-ecr-push-image:2.4.2
               variables:
                 AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
