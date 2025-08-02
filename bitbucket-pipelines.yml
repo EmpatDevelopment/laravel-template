@@ -1,0 +1,33 @@
+image: amazon/aws-cli:2.28.1
+
+options:
+  size: 4x
+
+definitions:
+  services:
+    docker:
+      memory: 4096
+
+pipelines:
+  branches:
+    master:
+      - step: 
+          name: Build and push docker image
+          deployment: master
+          services:
+            - docker
+          caches:
+            - docker
+          script:
+            - docker build \
+              -f docker/php/prod.Dockerfile \
+              --build-arg BUILD_NUMBER=$BITBUCKET_BUILD_NUMBER \
+              -t laravel-api-next:$BITBUCKET_BUILD_NUMBER \
+              -t laravel-api-next:latest .
+            - pipe: atlassian/aws-ecr-push-image:2.4.2
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                IMAGE_NAME: laravel-api-next
+                TAGS: $BITBUCKET_BUILD_NUMBER latest
