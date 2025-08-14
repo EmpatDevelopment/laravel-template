@@ -89,6 +89,35 @@ php artisan migrate
 
 ---
 
+## 🤖 MCP Server Integration
+
+This project includes **Laravel Boost** - an MCP (Model Context Protocol) server that enhances AI-assisted development by providing essential context and structure for generating high-quality, Laravel-specific code.
+
+### Features
+
+- **15+ Specialized Tools**: Database queries, Artisan commands, configuration inspection, and more
+- **Documentation API**: Access to 17,000+ pieces of Laravel-specific information with semantic search
+- **AI Guidelines**: Composable guidelines for Laravel ecosystem packages
+- **Real-time Context**: Application info, routes, models, and environment variables
+
+### Available MCP Tools
+
+| Tool | Description |
+|------|-------------|
+| Application Info | Read PHP & Laravel versions, database engine, ecosystem packages |
+| Database Query | Execute queries against the database |
+| Database Schema | Read the database schema |
+| List Artisan Commands | Inspect available Artisan commands |
+| List Routes | Inspect application routes |
+| Search Docs | Query Laravel documentation API |
+| Tinker | Execute arbitrary code within application context |
+| Browser Logs | Read logs and errors from browser |
+| Get Config | Get configuration values using dot notation |
+| Last Error | Read last error from application logs |
+
+
+---
+
 ## 🧪 Useful Commands
 
 | Action              | Command                        |
