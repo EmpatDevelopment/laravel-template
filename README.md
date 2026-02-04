@@ -74,6 +74,14 @@ docker-compose exec api bash
 php artisan migrate
 ```
 
+### 5. Enable GrumPHP
+
+After all dependencies are install, from within api container, run
+```bash
+vendor/bin/grumphp git:init
+```
+### You must commit with api container running. It is necessary to be able to run unit tests suite on `testing` database.
+
 ---
 
 ## 🧰 Services Overview
