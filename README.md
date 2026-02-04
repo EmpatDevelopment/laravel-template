@@ -78,14 +78,12 @@ php artisan migrate
 
 ## 🧰 Services Overview
 
-| Service    | Description                        | Port                               |
-| ---------- | ---------------------------------- | ---------------------------------- |
-| `api`      | Laravel Octane API with RoadRunner | `http://localhost:${APP_PORT:-80}` |
-| `mysql`    | MySQL 8 (default)                  | `${FORWARD_DB_PORT:-3306}`         |
-| `postgres` | PostgreSQL 14 (optional)           | `${FORWARD_DB_PORT:-5432}`         |
-| `redis`    | Redis server for queues/cache      | `${FORWARD_REDIS_PORT:-6379}`      |
-
-> ✅ You can switch between MySQL and PostgreSQL by commenting/uncommenting the relevant service in `docker-compose.yml`.
+| Service    | Description                         | Port                               |
+|------------|-------------------------------------|------------------------------------|
+| `api`      | Laravel Octane API with RoadRunner  | `http://localhost:${APP_PORT:-80}` |
+| `postgres` | PostgreSQL 18.1 (default)           | `${FORWARD_DB_PORT:-5432}`         |
+| `redis`    | Redis server for queues/cache       | `${FORWARD_REDIS_PORT:-6379}`      |
+| `horizon`  | Queue manager (disabled by default) |                                    |
 
 ---
 

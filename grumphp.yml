@@ -35,7 +35,7 @@ grumphp:
       match_word: false
     git_commit_message:
       allow_empty_message: false
-      enforce_capitalized_subject: false
+      enforce_capitalized_subject: true
       enforce_no_subject_punctuations: false
       enforce_no_subject_trailing_period: true
       enforce_single_lined_subject: true
@@ -58,7 +58,6 @@ grumphp:
     phpstan:
       autoload_file: ~
       configuration: phpstan.neon.dist
-      level: null
       force_patterns: [ ]
       ignore_patterns: [ ]
       triggered_by: [ 'php' ]
