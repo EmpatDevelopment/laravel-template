@@ -24,7 +24,7 @@ class TranslateReturnTypeExtension implements ExpressionTypeInferExtension
         $name = $node->name->toString();
 
         if (in_array($name, ['__', 'trans'], true)) {
-            return new StringType();
+            return new StringType;
         }
 
         return null;
