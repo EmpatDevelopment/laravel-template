@@ -1,6 +1,6 @@
 services:
   api:
-    build: 
+    build:
       context: .
       dockerfile: docker/php/local.Dockerfile
     ports:
@@ -13,48 +13,40 @@ services:
       - './docker/php/.bashrc:/home/www/.bashrc'
       - './docker/php/php.ini:/usr/local/etc/php/php.ini'
     depends_on:
-      - mysql
+      - postgres
       - redis
     restart: unless-stopped
 
-  mysql:
-    image: 'mysql:8.0'
+  postgres:
+    image: 'postgres:18.1'
     ports:
-      - '${FORWARD_DB_PORT:-3306}:3306'
-    command: --innodb-use-native-aio=0
+      - '${FORWARD_DB_PORT:-5432}:5432'
     environment:
-      MYSQL_ROOT_PASSWORD: '${DB_PASSWORD}'
-      MYSQL_DATABASE: '${DB_DATABASE}'
-      MYSQL_USER: '${DB_USERNAME}'
-      MYSQL_PASSWORD: '${DB_PASSWORD}'
-      MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+      POSTGRES_DB: '${DB_DATABASE}'
+      POSTGRES_USER: '${DB_USERNAME}'
+      POSTGRES_PASSWORD: '${DB_PASSWORD}'
     volumes:
-      - 'mysql:/var/lib/mysql'
-      - '.:/var/www/app'
+      - 'postgres:/var/lib/postgresql'
+      - './docker/postgres/init:/docker-entrypoint-initdb.d'
     networks:
       - laravel-api-template
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-p${DB_PASSWORD}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME}"]
       retries: 3
       timeout: 5s
 
-  #postgres:
-  #  image: 'postgres:14'
-  #  ports:
-  #    - '${FORWARD_DB_PORT:-5432}:5432'
-  #  environment:
-  #    POSTGRES_DB: '${DB_DATABASE}'
-  #    POSTGRES_USER: '${DB_USERNAME}'
-  #    POSTGRES_PASSWORD: '${DB_PASSWORD}'
-  #  volumes:
-  #    - 'postgres:/var/lib/postgresql/data'
-  #    - '.:/var/www/html'
-  #  networks:
-  #    - laravel-api-template
-  #  healthcheck:
-  #    test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME}"]
-  #    retries: 3
-  #    timeout: 5s
+#  horizon:
+#    build:
+#      context: .
+#      dockerfile: docker/php/local.Dockerfile
+#    command: php artisan horizon
+#    volumes:
+#      - .:/var/www/app
+#    depends_on:
+#      - redis
+#      - postgres
+#    networks:
+#      - laravel-api-template
 
   redis:
     image: 'redis:alpine'
@@ -70,10 +62,8 @@ services:
       timeout: 5s
 
 volumes:
-  mysql:
+  postgres:
     driver: local
-  #postgres:
-  #  driver: local
   redis:
     driver: local
 

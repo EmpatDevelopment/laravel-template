@@ -74,18 +74,24 @@ docker-compose exec api bash
 php artisan migrate
 ```
 
+### 5. Enable GrumPHP
+
+After all dependencies are install, from within api container, run
+```bash
+vendor/bin/grumphp git:init
+```
+### You must commit with api container running. It is necessary to be able to run unit tests suite on `testing` database.
+
 ---
 
 ## 🧰 Services Overview
 
-| Service    | Description                        | Port                               |
-| ---------- | ---------------------------------- | ---------------------------------- |
-| `api`      | Laravel Octane API with RoadRunner | `http://localhost:${APP_PORT:-80}` |
-| `mysql`    | MySQL 8 (default)                  | `${FORWARD_DB_PORT:-3306}`         |
-| `postgres` | PostgreSQL 14 (optional)           | `${FORWARD_DB_PORT:-5432}`         |
-| `redis`    | Redis server for queues/cache      | `${FORWARD_REDIS_PORT:-6379}`      |
-
-> ✅ You can switch between MySQL and PostgreSQL by commenting/uncommenting the relevant service in `docker-compose.yml`.
+| Service    | Description                         | Port                               |
+|------------|-------------------------------------|------------------------------------|
+| `api`      | Laravel Octane API with RoadRunner  | `http://localhost:${APP_PORT:-80}` |
+| `postgres` | PostgreSQL 18.1 (default)           | `${FORWARD_DB_PORT:-5432}`         |
+| `redis`    | Redis server for queues/cache       | `${FORWARD_REDIS_PORT:-6379}`      |
+| `horizon`  | Queue manager (disabled by default) |                                    |
 
 ---
 

@@ -1,0 +1,26 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - vendor/nesbot/carbon/extension.neon
+
+parameters:
+    parallel:
+        processTimeout: 1200.0
+
+    checkModelProperties: true
+
+    paths:
+       - app
+       - bootstrap
+       - config
+       - database
+       - routes
+
+    # Level 10 is the highest level
+    level: 7
+
+    excludePaths:
+        - bootstrap/cache/*
+        - *.stub
+
+
+    reportUnmatchedIgnoredErrors: true
