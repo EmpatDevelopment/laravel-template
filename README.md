@@ -126,13 +126,14 @@ This project includes **Laravel Boost** - an MCP (Model Context Protocol) server
 
 ## 🧪 Useful Commands
 
-| Action              | Command                        |
-| ------------------- | ------------------------------ |
-| Start all services  | `docker-compose up -d`         |
-| Stop all services   | `docker-compose down`          |
-| Rebuild API service | `docker-compose build api`     |
-| Enter API container | `docker-compose exec api bash` |
-| View logs           | `docker-compose logs -f api`   |
+| Action                                               | Command                        |
+|------------------------------------------------------|--------------------------------|
+| Start all services                                   | `docker-compose up -d`         |
+| Stop all services                                    | `docker-compose down`          |
+| Rebuild API service                                  | `docker-compose build api`     |
+| Enter API container                                  | `docker-compose exec api bash` |
+| View logs                                            | `docker-compose logs -f api`   |
+| Run basic healthchecks <br/> (from within container) | `php artisan health:check`     |
 
 ---
 
