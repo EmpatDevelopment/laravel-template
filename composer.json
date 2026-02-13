@@ -17,7 +17,8 @@
         "laravel/tinker": "^2.10.1",
         "spatie/laravel-data": "^4.19",
         "spiral/roadrunner-cli": "^2.6.0",
-        "spiral/roadrunner-http": "^3.3.0"
+        "spiral/roadrunner-http": "^3.3.0",
+        "spiral/roadrunner-metrics": "^3.3"
     },
     "require-dev": {
         "doctrine/dbal": "^4.4",
