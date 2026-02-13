@@ -7,25 +7,13 @@ use Dedoc\Scramble\Support\Generator\OpenApi;
 use Dedoc\Scramble\Support\Generator\SecurityScheme;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
-use Spiral\Goridge\RPC\RPC;
-use Spiral\RoadRunner\Metrics\Metrics;
-use Spiral\RoadRunner\Metrics\MetricsInterface;
 
 class AppServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
      */
-    public function register(): void
-    {
-        $this->app->singleton(MetricsInterface::class, function () {
-            $rpcAddress = config('octane.rpc');
-
-            return new Metrics(
-                RPC::create($rpcAddress)
-            );
-        });
-    }
+    public function register(): void {}
 
     /**
      * Bootstrap any application services.
