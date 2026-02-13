@@ -84,7 +84,6 @@ return [
 
         RequestTerminated::class => [
             // FlushUploadedFiles::class,
-            App\Listeners\OctaneMetricsReporter::class,
         ],
 
         TaskReceived::class => [
@@ -223,5 +222,9 @@ return [
     */
 
     'max_execution_time' => 30,
+
+    'roadrunner' => [
+        'http_middleware' => 'static,http_metrics',
+    ],
 
 ];
