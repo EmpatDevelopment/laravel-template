@@ -9,6 +9,7 @@ metrics:
 http:
   address: '0.0.0.0:8080'
 
+  # Overwritten by Octane
   middleware:
     - gzip          # Enable GZIP compression
     - static        # Serve static files from /public
@@ -46,7 +47,7 @@ pool:
 # ⚡ RPC for Octane control
 # ----------------------------
 rpc:
-  listen: tcp://127.0.0.1:6001
+  listen: tcp://127.0.0.1:6081
 
 # ----------------------------
 # 🪵 Logging

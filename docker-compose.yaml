@@ -5,6 +5,7 @@ services:
       dockerfile: docker/php/local.Dockerfile
     ports:
       - '${APP_PORT:-80}:8080'
+      - '2112:2112'
     image: 'empattech/laravel-octane:local-8.4-2025.1.2'
     networks:
       - laravel-api-template

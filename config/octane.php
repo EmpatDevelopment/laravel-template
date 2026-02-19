@@ -40,6 +40,8 @@ return [
 
     'server' => env('OCTANE_SERVER', 'roadrunner'),
 
+    'rpc' => env('ROADRUNNER_RPC', 'tcp://127.0.0.1:6081'),
+
     /*
     |--------------------------------------------------------------------------
     | Force HTTPS
@@ -220,5 +222,9 @@ return [
     */
 
     'max_execution_time' => 30,
+
+    'roadrunner' => [
+        'http_middleware' => 'static,http_metrics',
+    ],
 
 ];
