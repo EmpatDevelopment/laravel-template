@@ -36,6 +36,25 @@ services:
       retries: 3
       timeout: 5s
 
+  boost-mcp:
+    image: 'laravel-api-template:latest'
+    build:
+      context: .
+      dockerfile: docker/php/local.Dockerfile
+    networks:
+      - laravel-api-template
+    working_dir: /var/www/app
+    entrypoint: ['php', 'artisan', 'boost:mcp']
+    volumes:
+      - '.:/var/www/app'
+      - './docker/php/php.ini:/usr/local/etc/php/php.ini'
+      - './docker/ssh:/home/www/.ssh'
+      - './docker/php/.bashrc:/home/www/.bashrc'
+    depends_on:
+      - api
+    stdin_open: true
+    tty: false
+
 #  horizon:
 #    build:
 #      context: .
