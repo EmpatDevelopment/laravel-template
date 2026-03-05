@@ -147,4 +147,4 @@ When adding or changing tests:
 - [ ] Data from factories where possible
 - [ ] Method names like `test_<who>_<can_do_what>` or `test_<what_behavior>`
 - [ ] Success and failure paths covered where relevant
-- [ ] Run `docker compose exec api ./vendor/bin/pint --dirty` and test suite after changes
+- [ ] Run `docker compose exec api ./vendor/bin/php-cs-fixer fix` and test suite after changes

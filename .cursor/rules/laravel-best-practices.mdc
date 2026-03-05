@@ -25,7 +25,7 @@ alwaysApply: true
 - **Use Laravel defaults** unless there's a compelling reason not to.
 - Group features by domain when possible (`app/Services/User`, `app/Http/Controllers/Auth`).
 - Use the **Controller → Service → Repository** layering for data flows.
-- Utilize `app/Http/Requests`, `app/Http/Resources`, `app/Services`, `app/Repositories`, `app/Jobs`, `app/Enums`, `app/DTOs`, `app/Traits` as needed.
+- Utilize `app/Http/Requests`, `app/Http/Resources`, `app/Services`, `app/Repositories`, `app/Jobs`, `app/Enums`, `app/DTOs`, `app/Traits`, `app/Exceptions` as needed.
 
 ---
 
@@ -338,7 +338,7 @@ Prefer descriptive method names and type hints over DocBlocks.
 docker compose exec api <command>
 ```
 
-Examples: `composer`, `artisan`, `php`, `pint`, `phpunit`, etc.
+Examples: `composer`, `artisan`, `php`, `php-cs-fixer`, `phpunit`, etc.
 
 ---
 
@@ -347,4 +347,68 @@ Examples: `composer`, `artisan`, `php`, `pint`, `phpunit`, etc.
 At the end of a task:
 
 - Run tests that cover the changed code (e.g. `docker compose exec api php artisan test --filter=...` or the relevant test path).
-- **Formatting and naming:** Check formatting (PSR-12, Pint) and Laravel naming for all changed files via the **laravel-formatting-naming** skill — run its end-of-task checklist (Pint `--dirty`, PHPStan if applicable, and naming review) so every modified file complies before considering the task complete.
+- **Formatting and naming:** Check formatting (PSR-12, PHP-CS-Fixer) and Laravel naming for all changed files via the **laravel-formatting-naming** skill — run its end-of-task checklist (PHP-CS-Fixer, PHPStan if applicable, and naming review) so every modified file complies before considering the task complete.
+
+---
+
+## 23. New PHP files and strict types
+
+- When **creating a new** PHP file, always start with `<?php` followed by `declare(strict_types=1);` on the next line (improves type safety).
+- Do **not** add or suggest adding `declare(strict_types=1)` to **existing** files that do not have it — that can introduce breaking changes; leave them as-is.
+
+## 24. API documentation (Scramble)
+
+**Endpoints:**
+
+- When adding or editing API controller methods, add the Scramble `#[Endpoint(...)]` attribute so the endpoint is documented.
+- Use `Dedoc\Scramble\Attributes\Endpoint` with at least `title` and `description` (e.g. `#[Endpoint(title: 'Get item', description: 'Returns a single item by ID.')]`).
+- This keeps OpenAPI docs in sync with the code.
+
+**Query parameters:**
+
+- Use `#[QueryParameter(...)]` (`Dedoc\Scramble\Attributes\QueryParameter`) on controller methods for any query parameter that is **not** declared in a Form Request (e.g. `page`, `per_page` for pagination).
+- Document name, description, type, and optional default/example so Scramble can document the API correctly.
+
+**Form Request properties:**
+
+- Add `@example` to every request property (or to the rules/attributes that are documented) so Scramble and API consumers see example values.
+
+**API Resource classes:**
+
+- Add `@mixin ModelName` to the class docblock so IDEs and Scramble understand the underlying model.
+- For each property in the resource array that is **not** covered by the mixin, add a `@var` in the docblock (e.g. `@var int $status`).
+
+**Int-backed enums in Resources:**
+
+- When exposing an int enum (e.g. status) in a resource, add a docblock above that array entry listing allowed values and their names, plus `@var int`. Example:
+
+```php
+/**
+ * Allowed values:
+ * `0` - PENDING
+ * `1` - APPROVED
+ * `2` - COMPLETED
+ * ...
+ *
+ * @var int
+ */
+'status' => $this->status,
+```
+
+## 25. Custom exceptions and Scramble
+
+**When to use:**
+
+- Prefer **custom exceptions** from `app/Exceptions` over `abort()` / `abort_if()`.
+
+**Structure:**
+
+- Base class: `App\Exceptions\CustomHttpException` (extends `HttpException`).
+- One concrete class per API error; use domain folders when useful (e.g. `App\Exceptions\User\*`).
+- Each class sets `public static $statusCode` and `public static $responseMessage`; the base uses `getStatusCode()` and `getResponseMessage()` (with `__()`) for Scramble.
+
+**Adding a new API error (3 steps):**
+
+1. Add exception class extending `CustomHttpException` with `$statusCode` and `$responseMessage`.
+2. Throw it from controller or called code.
+3. Add `@throws YourException` to the controller method docblock.

@@ -1,6 +1,6 @@
 ---
 name: laravel-formatting-naming
-description: Apply PSR-12 formatting and Laravel naming conventions to PHP/Laravel code. Use at the end of tasks to check and fix formatting and naming for all changed files, or when the user asks about code style, Pint, naming, or PSR-12.
+description: Apply PSR-12 formatting and Laravel naming conventions to PHP/Laravel code. Use at the end of tasks to check and fix formatting and naming for all changed files, or when the user asks about code style, PHP-CS-Fixer, naming, or PSR-12.
 ---
 
 # Laravel Formatting & Naming
@@ -10,7 +10,7 @@ Apply this skill when completing tasks: **check formatting and naming convention
 ## When to Run
 
 - **End of every task** that touches PHP/Blade files: run the checks in "End-of-task checklist" for all changed files.
-- When the user asks to fix style, run Pint, or align with naming conventions.
+- When the user asks to fix style, run PHP-CS-Fixer, or align with naming conventions.
 - When creating new classes, routes, migrations, or tests — follow the naming tables so new code is consistent.
 
 ## Formatting (PSR-12 + project)
@@ -63,27 +63,59 @@ Apply this skill when completing tasks: **check formatting and naming convention
 | FormRequest             | singular                       | UpdateUserRequest             | UpdateUserFormRequest, UserRequest     |
 | Seeder                  | singular                       | UserSeeder                    | UsersSeeder                            |
 
+## Class docblocks (IDE & static analysis)
+
+Add PHPDoc to classes that use magic properties or dynamic methods so IDEs and PHPStan understand them. **At minimum, annotate Eloquent models** when creating or editing them.
+
+- **`@property Type $name`** — database columns and regular attributes. Use exact types (e.g. `int`, `string`, `Carbon`).
+- **`@property-read Type $name`** — accessors (`getXxxAttribute`) and relationships; mark as read-only.
+- **`@method static \Illuminate\Database\Eloquent\Builder scopeName(...)`** — custom query scopes so autocomplete and static analysis see them.
+- **Nullable:** use `Type|null` (e.g. `Carbon|null`, `Role|null`).
+- **Collections of models:** use `Collection|Model[]` (e.g. `Collection|Role[]`).
+
+Example (model with columns, accessor, relationships, scope):
+
+```php
+/**
+ * @property int $id
+ * @property string $email
+ * @property Carbon $created_at
+ * @property Carbon|null $last_activity_at
+ * @property-read string $fullName
+ * @property-read Role|null $currentRole
+ * @property-read Collection|Role[] $assignedRoles
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder withClientsCount()
+ */
+#[ObservedBy(AdminObserver::class)]
+class Admin extends Authenticatable
+```
+
+When adding or changing model columns, accessors, relationships, or scopes, update the class docblock accordingly.
+
 ## Tooling (run in Docker)
 
 All commands run inside the API container:
 
 ```bash
-# Format only changed files (use at end of task)
-docker compose exec api ./vendor/bin/pint --dirty
+# Format code (use at end of task; GrumPHP runs php-cs-fixer on commit)
+docker compose exec api ./vendor/bin/php-cs-fixer fix
 
 # Static analysis (optional but recommended after changes)
 docker compose exec api ./vendor/bin/phpstan analyse
 ```
 
-- **Pint:** Fixes formatting to match project style (PSR-12 + Laravel). Run `pint --dirty` so only changed files are touched.
+- **PHP-CS-Fixer:** Fixes formatting to match project style (config: `.php-cs-fixer.dist.php`). GrumPHP runs it on commit; for manual run use `php-cs-fixer fix`.
 - **PHPStan/Larastan:** Catches type and convention issues; fix any new issues before considering the task done.
 
 ## End-of-task checklist
 
 For every task that changes PHP or Blade files:
 
-1. **Run Pint** on changed files: `docker compose exec api ./vendor/bin/pint --dirty`.
+1. **Run PHP-CS-Fixer** on changed files: `docker compose exec api ./vendor/bin/php-cs-fixer fix`.
 2. **Run PHPStan** (if the project uses it): `docker compose exec api ./vendor/bin/phpstan analyse` and fix reported issues.
 3. **Review naming** of any new or renamed symbols (classes, methods, routes, tables, variables) against the tables above and adjust if they don’t match.
+
+4. **Models:** ensure class docblocks have `@property` / `@property-read` / `@method` for columns, accessors, relationships, and scopes (see "Class docblocks" above).
 
 Only consider the task complete after formatting and naming have been checked (and fixed) for all changed files.
