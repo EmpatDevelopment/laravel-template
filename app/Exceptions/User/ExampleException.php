@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class ExampleException extends CustomHttpException
 {
-    public static $statusCode = Response::HTTP_BAD_REQUEST;
+    public static int $statusCode = Response::HTTP_BAD_REQUEST;
 
-    public static $responseMessage = 'Example error.';
+    public static ?string $responseMessage = 'Example error.';
 }

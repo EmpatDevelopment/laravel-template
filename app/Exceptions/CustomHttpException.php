@@ -8,19 +8,19 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 
 abstract class CustomHttpException extends HttpException
 {
-    public static $statusCode;
+    public static int $statusCode;
 
-    public static $responseMessage;
+    public static ?string $responseMessage;
 
     public function __construct(?string $responseMessage = null)
     {
-        $message = $responseMessage ?? static::getResponseMessage() ?? '';
+        $message = $responseMessage ?? static::getResponseMessage();
 
         parent::__construct(static::$statusCode, $message);
     }
 
-    public static function getResponseMessage(): ?string
+    public static function getResponseMessage(): string
     {
-        return static::$responseMessage !== null ? __(static::$responseMessage) : null;
+        return static::$responseMessage !== null ? __(static::$responseMessage) : 'Error';
     }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Scramble\CustomHttpExceptionExtension;
 use App\Scramble\TranslateReturnTypeExtension;
 use Dedoc\Scramble\Http\Middleware\RestrictedDocsAccess;
 
@@ -135,5 +136,6 @@ return [
 
     'extensions' => [
         TranslateReturnTypeExtension::class,
+        CustomHttpExceptionExtension::class,
     ],
 ];
