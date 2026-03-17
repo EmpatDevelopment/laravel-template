@@ -121,6 +121,16 @@ This project includes **Laravel Boost** - an MCP (Model Context Protocol) server
 | Get Config | Get configuration values using dot notation |
 | Last Error | Read last error from application logs |
 
+### Setup in Cursor
+
+1. **Add Laravel Boost MCP**  
+   In Cursor, open **Settings** → **Tools & MCP** and add the Laravel Boost MCP server (this project’s `.cursor/mcp.json` already defines it).
+
+2. **Enable the server**  
+   On the **Tools & MCP** tab, turn on the **Laravel Boost** server so Cursor can use its tools (database, Artisan, docs search, Tinker, etc.).
+
+3. **Frontend development (optional)**  
+   For frontend debugging and inspection, we recommend installing the **Chrome DevTools** MCP in Cursor. It integrates with Chrome for DOM inspection, console logs, and network analysis.
 
 ---
 
